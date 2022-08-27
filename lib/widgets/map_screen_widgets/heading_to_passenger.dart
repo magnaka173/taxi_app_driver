@@ -9,10 +9,12 @@ import '../../services/database_service.dart';
 class HeadingToPassenger extends StatelessWidget {
   const HeadingToPassenger({Key? key}) : super(key: key);
 
-  void _arrivedToPassenger(Trip onGoingTrip, MapProvider mapProvider) {
+  void _arrivedToPassenger(Trip ongoingTrip, MapProvider mapProvider) {
     final DatabaseService dbService = DatabaseService();
-    onGoingTrip.arrived = true;
-    dbService.updateTrip(onGoingTrip);
+    ongoingTrip.arrived = true;
+    mapProvider.updateOngoingTrip(ongoingTrip);
+    dbService.updateTrip(ongoingTrip);
+    mapProvider.changeMapAction(MapAction.arrived, shouldUpdate: true);
   }
 
   @override
@@ -39,7 +41,7 @@ class HeadingToPassenger extends StatelessWidget {
             children: [
               const Center(
                 child: Text(
-                  'Heading To',
+                  'Heading To Passenger',
                   style: TextStyle(
                     fontSize: 20,
                     fontWeight: FontWeight.bold,
@@ -53,9 +55,9 @@ class HeadingToPassenger extends StatelessWidget {
                   Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      if (ongoingTrip.destinationAddress != null)
+                      if (ongoingTrip.pickupAddress != null)
                         Text(
-                          ongoingTrip.destinationAddress!,
+                          ongoingTrip.pickupAddress!,
                           style: const TextStyle(
                             fontSize: 14,
                             fontWeight: FontWeight.bold,
